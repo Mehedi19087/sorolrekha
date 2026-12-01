@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-hind-siliguri), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #faf8f4;
+  --color-paper-muted: #f2ede3;
+  --color-ink: #11151d;
+  --color-ink-muted: #4b5563;
+  --color-chalkboard: #0d1117;
+  --color-chalkboard-elevated: #151c27;
+  --color-gold: #c9932b;
+  --color-gold-light: #e5b856;
+  --color-gold-dark: #9f7019;
+  --color-crimson: #b91c1c;
+  --color-crimson-hover: #991b1b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.math-grid-dark {
+  background-color: #0d1117;
+  background-image:
+    radial-gradient(circle at 72% 18%, rgba(201, 147, 43, 0.16), transparent 46%),
+    radial-gradient(circle at 18% 85%, rgba(185, 28, 28, 0.11), transparent 42%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.math-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(17, 21, 29, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 21, 29, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
