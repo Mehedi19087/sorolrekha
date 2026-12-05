@@ -1,7 +1,4 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useLocation } from "react-router";
 import { useState } from "react";
 import { Menu, X, MessageCircle, Globe } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -10,7 +7,7 @@ import { trackContact } from "@/lib/meta-pixel";
 
 export function Navbar() {
   const { lang, toggleLang, t } = useLanguage();
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
   const navItems = [
@@ -30,9 +27,8 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link to="/" className="flex items-center gap-3 group">
           <div className="relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-gold/70 shadow-sm transition-transform duration-200 group-hover:scale-105">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.jpg"
               alt="Sorolrekha Academy Logo"
@@ -59,7 +55,7 @@ export function Navbar() {
             return (
               <Link
                 key={item.href}
-                href={item.href}
+                to={item.href}
                 className={`rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${
                   active
                     ? "bg-ink text-paper"
@@ -130,7 +126,7 @@ export function Navbar() {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  to={item.href}
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3.5 py-2.5 text-sm font-semibold ${
                     active

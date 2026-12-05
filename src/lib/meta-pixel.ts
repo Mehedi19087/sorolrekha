@@ -1,5 +1,3 @@
-"use client";
-
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
@@ -7,7 +5,44 @@ declare global {
   }
 }
 
-export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "";
+export const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID || "";
+
+type PixelQueue = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  push: (...args: unknown[]) => void;
+  queue: unknown[][];
+  loaded: boolean;
+  version: string;
+};
+
+export function initializeMetaPixel() {
+  if (!META_PIXEL_ID) return;
+
+  if (!window.fbq) {
+    const enqueue = (...args: unknown[]) => {
+      if (fbq.callMethod) {
+        fbq.callMethod(...args);
+      } else {
+        fbq.queue.push(args);
+      }
+    };
+    const fbq: PixelQueue = Object.assign(enqueue, {
+      push: enqueue,
+      queue: [],
+      loaded: true,
+      version: "2.0",
+    });
+    window.fbq = fbq;
+    window._fbq ??= fbq;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(script);
+  }
+
+  window.fbq("init", META_PIXEL_ID);
+}
 
 function generateEventId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;

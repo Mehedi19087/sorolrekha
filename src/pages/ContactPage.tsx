@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";

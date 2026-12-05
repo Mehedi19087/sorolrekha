@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -124,7 +122,7 @@ export default function HomePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
-                  href="/courses"
+                  to="/courses"
                   className="inline-flex items-center gap-2 rounded-xl bg-crimson px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-crimson/25 transition hover:bg-crimson-hover active:scale-[0.98]"
                 >
                   <span>
@@ -170,7 +168,6 @@ export default function HomePage() {
               <div className="rounded-3xl border border-gold/30 bg-chalkboard-elevated/90 p-7 shadow-2xl backdrop-blur">
                 <div className="flex flex-col items-center text-center">
                   <div className="h-28 w-28 overflow-hidden rounded-full ring-4 ring-gold/80 shadow-xl shadow-black/40">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/logo.jpg"
                       alt="Sorolrekha Academy Crest"
@@ -202,7 +199,7 @@ export default function HomePage() {
                 </div>
 
                 <Link
-                  href="/courses/nu-honours-3rd-year-complete-math"
+                  to="/courses/nu-honours-3rd-year-complete-math"
                   className="mt-5 flex items-center justify-between rounded-xl border border-gold/30 bg-gold/10 px-4 py-3 text-xs font-semibold text-gold-light transition hover:bg-gold/20"
                 >
                   <span>
@@ -308,7 +305,7 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/courses"
+              to="/courses"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-ink hover:text-crimson transition"
             >
               <span>{lang === "bn" ? "সব কোর্স দেখুন" : "View All Courses"}</span>
@@ -468,7 +465,7 @@ export default function HomePage() {
               </span>
             </a>
             <Link
-              href="/courses"
+              to="/courses"
               className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-bold text-chalkboard transition hover:bg-gold-light"
             >
               <span>{lang === "bn" ? "সকল কোর্স দেখুন" : "Browse Courses"}</span>

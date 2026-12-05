@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router";
 import { ArrowRight, BookOpen, Clock, Users } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { formatTaka, type Course } from "@/data/site";
@@ -31,7 +29,7 @@ export function CourseCard({ course }: { course: Course }) {
 
         {/* Title & Subtitle */}
         <h3 className="mt-4 font-display text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-gold-dark transition-colors">
-          <Link href={`/courses/${course.slug}`}>{t(course.title)}</Link>
+          <Link to={`/courses/${course.slug}`}>{t(course.title)}</Link>
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-ink-muted">
           {t(course.subtitle)}
@@ -71,7 +69,7 @@ export function CourseCard({ course }: { course: Course }) {
         </div>
 
         <Link
-          href={`/courses/${course.slug}`}
+          to={`/courses/${course.slug}`}
           className="inline-flex items-center gap-1.5 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-crimson active:scale-[0.98]"
         >
           <span>{lang === "bn" ? "বিস্তারিত ও ভর্তি" : "View & Enroll"}</span>

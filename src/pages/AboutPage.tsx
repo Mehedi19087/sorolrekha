@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router";
 import { ArrowRight, Facebook, Smartphone, Youtube, Award, Target } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
@@ -14,7 +12,6 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full ring-4 ring-gold/80">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.jpg"
                 alt="Sorolrekha Academy Logo"
@@ -121,7 +118,7 @@ export default function AboutPage() {
             </div>
           </div>
           <Link
-            href="/courses"
+            to="/courses"
             className="inline-flex items-center gap-2 rounded-xl bg-crimson px-5 py-3 text-sm font-bold text-white transition hover:bg-crimson-hover"
           >
             <span>{lang === "bn" ? "কোর্স দেখুন" : "View Courses"}</span>

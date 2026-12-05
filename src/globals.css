@@ -21,6 +21,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    --font-hind-siliguri: "Hind Siliguri";
+    --font-jakarta: "Plus Jakarta Sans";
+    --font-jetbrains-mono: "JetBrains Mono";
+  }
+
+  #root {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
   }
 
   body {

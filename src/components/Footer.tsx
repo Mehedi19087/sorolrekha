@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router";
 import { Mail, MapPin, Phone, Youtube, Facebook, Smartphone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { SITE_CONFIG } from "@/data/site";
@@ -15,9 +13,8 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           {/* Brand */}
           <div className="md:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-3">
+            <Link to="/" className="inline-flex items-center gap-3">
               <div className="h-12 w-12 overflow-hidden rounded-full ring-2 ring-gold/80">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo.jpg"
                   alt="Sorolrekha Academy Logo"
@@ -74,18 +71,18 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="transition hover:text-white">
+                <Link to="/" className="transition hover:text-white">
                   {lang === "bn" ? "হোম" : "Home"}
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="transition hover:text-white">
+                <Link to="/courses" className="transition hover:text-white">
                   {lang === "bn" ? "সকল কোর্স" : "All Courses"}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/courses/nu-honours-1st-year-complete-math"
+                  to="/courses/nu-honours-1st-year-complete-math"
                   className="transition hover:text-white"
                 >
                   {lang === "bn" ? "অনার্স ১ম বর্ষ" : "Honours 1st Year"}
@@ -93,19 +90,19 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/courses/nu-honours-3rd-year-complete-math"
+                  to="/courses/nu-honours-3rd-year-complete-math"
                   className="transition hover:text-white"
                 >
                   {lang === "bn" ? "অনার্স ৩য় বর্ষ" : "Honours 3rd Year"}
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition hover:text-white">
+                <Link to="/about" className="transition hover:text-white">
                   {lang === "bn" ? "আমাদের সম্পর্কে" : "About Us"}
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="transition hover:text-white">
+                <Link to="/contact" className="transition hover:text-white">
                   {lang === "bn" ? "যোগাযোগ" : "Contact"}
                 </Link>
               </li>

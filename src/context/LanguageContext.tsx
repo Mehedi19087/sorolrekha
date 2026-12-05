@@ -1,5 +1,3 @@
-"use client";
-
 import React, { createContext, useContext, useEffect, useState } from "react";
 import type { Lang, LocalizedText } from "@/data/site";
 
